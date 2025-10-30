@@ -1,0 +1,43 @@
+import re
+
+def verificar_senha(senha, a=None):
+    pontuacao = 0
+
+
+    if len(senha) >= 8:
+        pontuacao += 1
+
+    a
+    if re.search(r"[A-Z]", senha):
+        pontuacao += 1
+
+
+    if re.search(r"[a-z]", senha):
+        pontuacao += 1
+
+
+    if re.search(r"[0-9]", senha):
+        pontuacao += 1
+
+
+    if re.search(r"[!@#$%^&*()\-_+=\[\]{};:'\",.<>?/\\|`~]", senha):
+        pontuacao += 1
+
+
+    if pontuacao == 5:
+        return "Senha muito forte 💪"
+    elif pontuacao == 4:
+        return "Senha forte 🔒"
+    elif pontuacao == 3:
+        return "Senha média ⚠️"
+    elif pontuacao == 2:
+        return "Senha fraca ❗"
+    else:
+        return "Senha muito fraca ❌"
+
+
+
+if __name__ == "__main__":
+    senha = input("Digite uma senha para testar: ")
+    resultado = verificar_senha(senha)
+    print(f"Result ado: {resultado}")
